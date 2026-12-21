@@ -56,8 +56,8 @@ internal static unsafe class MultiModeUI
                 data.Enabled = !data.Enabled;
             }
             if(colen) ImGui.PopStyleColor();
-            ImGuiEx.Tooltip($"Enable multi mode for this character");
-            ImGuiEx.DragDropRepopulate("EnMulti", data.Enabled, ref data.Enabled);
+            ImGuiEx.Tooltip("Enable multi mode for this character".Loc());
+            UIUtils.DragDropRepopulate("EnMulti", data.Enabled, ref data.Enabled);
             ImGui.SameLine(0, 3);
 
             if(ImGuiEx.IconButton(FontAwesomeIcon.DoorOpen))
@@ -67,7 +67,7 @@ internal static unsafe class MultiModeUI
                     MultiMode.Relog(data, out _, RelogReason.ConfigGUI);
                 }
             }
-            if(ImGuiEx.HoveredAndClicked("Left click - relog to this character\nRight click - open quick travel window", ImGuiMouseButton.Right))
+            if(ImGuiEx.HoveredAndClicked("Left click - relog to this character\nRight click - open quick travel window".Loc(), ImGuiMouseButton.Right))
             {
                 if(C.MultiDisableOnRelog)
                 {
@@ -75,7 +75,6 @@ internal static unsafe class MultiModeUI
                 }
                 Svc.Commands.ProcessCommand($"/li w {data.Name}@{data.World}");
             }
-
             ImGui.SameLine(0, 3);
             if(ImGuiEx.IconButton(FontAwesomeIcon.UserCog))
             {
@@ -85,7 +84,7 @@ internal static unsafe class MultiModeUI
             {
                 Copy($"{data.Name}@{data.World}");
             }
-            ImGuiEx.Tooltip($"Configure Character");
+            ImGuiEx.Tooltip("Configure Character".Loc());
             ImGui.SameLine(0, 3);
 
             if(ImGui.BeginPopup($"popup{data.CID}"))
@@ -157,7 +156,7 @@ internal static unsafe class MultiModeUI
             ImGui.SameLine(0, 0);
             List<(bool, string)> texts = [
                 (data.Gil < C.UIWarningGil, $"G: {Utils.FormatGil(data.Gil)}"),
-                (data.Ventures < C.UIWarningRetVentureNum, $"V: {data.Ventures}"), 
+                (data.Ventures < C.UIWarningRetVentureNum, $"V: {data.Ventures}"),
                 (data.InventorySpace < C.UIWarningRetSlotNum, $"I: {data.InventorySpace}")
                 ];
             if(C.CharEqualize && MultiMode.Enabled)

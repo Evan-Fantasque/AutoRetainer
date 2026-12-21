@@ -19,7 +19,7 @@ public unsafe class DebugCabinet : DebugSectionBase
     {
         ImGuiEx.TextCopy($"{((nint)(&UIState.Instance()->Cabinet) + 4):X}");
         ImGuiEx.Text($"""
-            
+
             State 1: {*(int*)((nint)(&UIState.Instance()->Cabinet))}
             State 2: {*(int*)((nint)(&UIState.Instance()->Cabinet) + 4)}
             """);

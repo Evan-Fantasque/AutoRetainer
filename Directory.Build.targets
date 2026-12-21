@@ -1,0 +1,19 @@
+<Project>
+  <!-- ECommons sheet types use Lumina's ExcelPage. New client structs also
+       expose that name; keep the pinned submodule intact and disambiguate it. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'ECommons'">
+    <Using Include="Lumina.Excel.ExcelPage" Alias="ExcelPage" />
+  </ItemGroup>
+  <!-- The published API revision lacks three fields used by upstream master.
+       Compile augmented copies in obj without changing the submodule. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'AutoRetainerAPI'">
+      <Compile Remove="Configuration/EntrustPlan.cs;Configuration/InventoryManagementSettings.cs" />
+  </ItemGroup>
+  <Target Name="CompletePublishedApi" BeforeTargets="CoreCompile" Condition="'$(MSBuildProjectName)' == 'AutoRetainerAPI'">
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)compat.py&quot; &quot;$(IntermediateOutputPath)compat&quot;" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)compat/*.cs" />
+    </ItemGroup>
+  </Target>
+</Project>
+

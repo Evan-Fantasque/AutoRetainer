@@ -133,6 +133,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<None Include="..\LICENCE.md" Link="LICENCE.md">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="LanguageChinese.ini">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
 		<None Update="AutoRetainer.json">
 		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>

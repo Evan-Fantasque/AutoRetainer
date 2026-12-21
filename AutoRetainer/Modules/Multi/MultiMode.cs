@@ -154,7 +154,7 @@ internal static unsafe class MultiMode
                 if(val != 0)
                 {
                     Svc.GameConfig.Set(SystemConfigOption.AutoAfkSwitchingTime, 0u);
-                    S.AnomalyWindow.Add($"Your Auto Afk Switching Time option was incompatible with current AutoRetainer configuration and was set to (Never). This is not an error.");
+                    S.AnomalyWindow.Add("Your Auto Afk Switching Time option was incompatible with current AutoRetainer configuration and was set to (Never). This is not an error.".Loc());
                 }
             }
         }
@@ -164,7 +164,7 @@ internal static unsafe class MultiMode
                 if(val != 0)
                 {
                     Svc.GameConfig.Set(SystemConfigOption.IdlingCameraAFK, 0u);
-                    S.AnomalyWindow.Add($"Your Idling Camera AFK option was incompatible with current AutoRetainer configuration and was set to (Disabled). This is not an error.");
+                    S.AnomalyWindow.Add("Your Idling Camera AFK option was incompatible with current AutoRetainer configuration and was set to (Disabled). This is not an error.".Loc());
                 }
             }
         }
@@ -299,7 +299,7 @@ internal static unsafe class MultiMode
                 {
                     data.Enabled = false;
                     data.WorkshopEnabled = false;
-                    S.AnomalyWindow.Add("Too many interaction errors, current character is excluded.");
+                    S.AnomalyWindow.Add("Too many interaction errors, current character is excluded.".Loc());
                     DuoLog.Warning("Too many errors, current character is excluded.");
                     Interactions.Clear();
                     return;
@@ -308,7 +308,7 @@ internal static unsafe class MultiMode
                 {
                     Enabled = false;
                     data.WorkshopEnabled = false;
-                    S.AnomalyWindow.Add("Unknown error. Character is excluded.");
+                    S.AnomalyWindow.Add("Unknown error. Character is excluded.".Loc());
                     DuoLog.Error("Fatal error. Please report this with logs.");
                     Interactions.Clear();
                     return;
@@ -321,7 +321,7 @@ internal static unsafe class MultiMode
             {
                 if(!Utils.IsInventoryFree() && !eligibleForGcDelivery && !eligibleForCabinet && !eligibleForMirage)
                 {
-                    S.AnomalyWindow.Add("AutoRetainer has detemined that you lack sufficient inventory space and no suitable cleanup method is found, therefore retainer processing was disabled.");
+                    S.AnomalyWindow.Add("Retainer processing disabled because inventory space is insufficient and no suitable cleanup method is available.".Loc());
                     Data.Enabled = false;
                 }
             }
@@ -571,7 +571,7 @@ internal static unsafe class MultiMode
                 {
                     z.Preferred = false;
                 }
-                Notify.Warning("Preferred character has been reset");
+                Notify.Warning("Preferred character has been reset".Loc());
             }
         }
         ErrorMessage = string.Empty;
@@ -581,7 +581,7 @@ internal static unsafe class MultiMode
         }
         else if(SchedulerMain.CharacterPostProcessLocked != null)
         {
-            ErrorMessage = $"Currently in post-processing of character by {SchedulerMain.CharacterPostProcessLocked}";
+            ErrorMessage = "Currently in post-processing of character by ??".Loc(SchedulerMain.CharacterPostProcessLocked ?? "");
         }
         /*else if (data != null && !data.Index.InRange(1, 9))
         {
@@ -828,13 +828,12 @@ internal static unsafe class MultiMode
             }
             if(!ro)
             {
-                S.AnomalyWindow.Add($"""
-                    Character state validation failed, therefore retainer processing was disabled.
-                    At home world: {atHomeWorld} (home: {Svc.ClientState.LocalPlayer.HomeWorld.ValueNullable?.Name}, current: {Svc.ClientState.LocalPlayer.CurrentWorld.ValueNullable?.Name})
-                    Has sufficient ventures: {sufficientVentures} (has: {Utils.GetVenturesAmount()}, needed: {data.GetNeededVentureAmount()})
-                    Is inventory free: {isInventoryFree} (slots available: {Utils.GetInventoryFreeSlotCount()}, needed {C.MultiMinInventorySlots}):
-                    Is bell reachable: {isBellReachable} ({Utils.GetReachableRetainerBell(true)})
-                    """);
+                S.AnomalyWindow.Add(string.Join("\n",
+                    "Character state validation failed, therefore retainer processing was disabled.".Loc(),
+                    "At home world: ?? (home: ??, current: ??)".Loc(atHomeWorld, $"{Svc.ClientState.LocalPlayer.HomeWorld.ValueNullable?.Name}", $"{Svc.ClientState.LocalPlayer.CurrentWorld.ValueNullable?.Name}"),
+                    "Has sufficient ventures: ?? (has: ??, needed: ??)".Loc(sufficientVentures, Utils.GetVenturesAmount(), data.GetNeededVentureAmount()),
+                    "Is inventory free: ?? (slots available: ??, needed: ??)".Loc(isInventoryFree, Utils.GetInventoryFreeSlotCount(), C.MultiMinInventorySlots),
+                    "Is bell reachable: ??".Loc(isBellReachable)));
                 data.Enabled = false;
             }
         }
