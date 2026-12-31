@@ -39,6 +39,8 @@ jobs:
         env:
           MODE: ${{ inputs.mode }}
         run: python3 .github/sync.py plan
+      - name: Record official package and public source versions
+        run: python3 .github/distribution.py
       - uses: actions/upload-artifact@v4
         if: steps.plan.outputs.update == 'true'
         with:

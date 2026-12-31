@@ -1,4 +1,4 @@
-> [简体中文维护版 4.6.2.30 的安装、构建与贡献者说明](中文说明.md)
+> [简体中文维护版的安装、构建与贡献者说明](中文说明.md)
 
 # AutoRetainer
 Collect and assign ventures to your retainers from the comfort of your bed.
