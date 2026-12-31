@@ -10,7 +10,8 @@ dist = project / "bin/Release" / name
 archive = dist / "latest.zip"
 manifest = json.loads((dist / (name + ".json")).read_bytes())
 assert manifest["InternalName"] == name and manifest["DalamudApiLevel"] == 15
-assert manifest["AssemblyVersion"] == "4.6.2.30"
+state = json.loads(Path(".github/cn-state.json").read_bytes())
+assert manifest["AssemblyVersion"] == state["version"]
 assert "简体中文" in manifest["Name"]
 with ZipFile(BytesIO(archive.read_bytes())) as z:
     assert z.testzip() is None
